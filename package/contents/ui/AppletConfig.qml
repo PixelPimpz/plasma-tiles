@@ -18,9 +18,9 @@ Item {
 	readonly property int panelIconSize: 24 * scaleFactor
 	readonly property int flatButtonSize: plasmoid.configuration.sidebarButtonSize * scaleFactor
 	readonly property int flatButtonIconSize: plasmoid.configuration.sidebarIconSize * scaleFactor
-	readonly property int sidebarWidth: flatButtonSize
+	readonly property int sidebarWidth: plasmoid.configuration.hideSidebar ? 0 : flatButtonSize
 	readonly property int sidebarMinOpenWidth: 200 * scaleFactor
-	readonly property int sidebarRightMargin: 4 * scaleFactor
+	readonly property int sidebarRightMargin: plasmoid.configuration.hideSidebar ? 0 : 4 * scaleFactor
 	readonly property int sidebarPopupButtonSize: plasmoid.configuration.sidebarPopupButtonSize * scaleFactor
 	readonly property int appListWidth: plasmoid.configuration.appListWidth * scaleFactor
 	readonly property int tileEditorMinWidth: Math.max(350, 350 * scaleFactor)

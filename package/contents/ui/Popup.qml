@@ -29,6 +29,7 @@ MouseArea {
 
 		Item {
 			id: sidebarPlaceholder
+			visible: !plasmoid.configuration.hideSidebar
 			implicitWidth: config.sidebarWidth + config.sidebarRightMargin
 			Layout.fillHeight: true
 		}
@@ -75,6 +76,7 @@ MouseArea {
 
 	SidebarView {
 		id: sidebarView
+		visible: !plasmoid.configuration.hideSidebar
 	}
 
 	MouseArea {

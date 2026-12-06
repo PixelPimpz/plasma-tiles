@@ -96,11 +96,6 @@ ColumnLayout {
 				PlasmaComponents3.Button {
 					icon.name: "document-open"
 					onClicked: iconDialog.open()
-
-					KIconThemes.IconDialog {
-						id: iconDialog
-						onIconNameChanged: iconField.text = iconName
-					}
 				}
 			}
 
@@ -141,6 +136,12 @@ ColumnLayout {
 				Layout.fillHeight: true
 			}
 		}
+	}
+
+	// Top-level to avoid Qt6/Plasma 6.8 crash when nested inside a Button in ScrollView
+	KIconThemes.IconDialog {
+		id: iconDialog
+		onIconNameChanged: iconField.text = iconName
 	}
 
 	function show() {

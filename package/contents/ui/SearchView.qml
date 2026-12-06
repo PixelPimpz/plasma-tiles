@@ -50,7 +50,18 @@ Item {
 		}
 	}
 
+	Connections {
+		target: plasmoid.configuration
+		function onHideSidebarChanged() {
+			searchView.showDefaultView()
+		}
+	}
+
 	function showDefaultView() {
+		if (plasmoid.configuration.hideSidebar) {
+			searchView.showTilesOnly()
+			return
+		}
 		var defView = plasmoid.configuration.defaultAppListView
 		if (plasmoid.configuration.rememberLastAppListView && plasmoid.configuration.lastAppListView) {
 			defView = plasmoid.configuration.lastAppListView

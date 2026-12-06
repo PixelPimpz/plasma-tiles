@@ -155,7 +155,8 @@ PlasmoidItem {
 		iconSource: plasmoid.configuration.icon || "start-here-kde-symbolic"
 	}
 
-	hideOnWindowDeactivate: !widget.userConfiguring
+	// Keep panel popup alive while editing a tile so modal IconDialog/FileDialog don't deactivate and hide its transient parent
+	hideOnWindowDeactivate: !widget.userConfiguring && !config.isEditingTile
 	activationTogglesExpanded: true
 	onExpandedChanged: function(expanded) {
 		if (expanded) {

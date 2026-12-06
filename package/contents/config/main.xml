@@ -63,6 +63,10 @@
 			<label>Whether to hide the "Power" control on the Sidebar.</label>
 			<default>false</default>
 		</entry>
+		<entry name="hideSidebar" type="bool">
+			<label>Whether to hide the Sidebar entirely (defaults to Tiles Only view).</label>
+			<default>false</default>
+		</entry>
 
 		<!-- Apps -->
 		<entry name="terminalApp" type="string">

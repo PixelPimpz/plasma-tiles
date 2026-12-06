@@ -273,6 +273,11 @@ LibConfig.FormKCM {
 		text: i18n("Sidebar")
 	}
 
+	LibConfig.CheckBox {
+		text: i18n("Hide Sidebar (Tiles Only)")
+		configKey: 'hideSidebar'
+	}
+
 	LibConfig.SpinBox {
 		id: sidebarButtonSize
 		configKey: 'sidebarButtonSize'

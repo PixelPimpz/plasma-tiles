@@ -19,7 +19,15 @@ Item {
 		}
 	}
 
-	onClosed: destroyMenu()
+	onClosed: {
+		// Defer destruction until after MenuItem.onClicked and menu close signals unwind
+		var menuToDestroy = menu
+		Qt.callLater(function() {
+			if (menuToDestroy && menu === menuToDestroy) {
+				destroyMenu()
+			}
+		})
+	}
 
 	function open(x, y) {
 		refreshMenu()
