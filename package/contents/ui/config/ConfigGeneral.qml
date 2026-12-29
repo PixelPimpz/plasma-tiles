@@ -77,6 +77,38 @@ LibConfig.FormKCM {
 
 	//-------------------------------------------------------
 	LibConfig.Heading {
+		text: i18n("UI Feature Toggles")
+		useThickTopMargin: false
+	}
+
+	LibConfig.Switch {
+		Kirigami.FormData.label: i18n("Show Sidebar")
+		configKey: 'hideSidebar'
+		inverted: true
+	}
+
+	LibConfig.Switch {
+		Kirigami.FormData.label: i18n("Show User Controls")
+		configKey: 'hideUserControl'
+		inverted: true
+	}
+
+	LibConfig.Switch {
+		Kirigami.FormData.label: i18n("Show Power Controls")
+		configKey: 'hidePowerControl'
+		inverted: true
+	}
+
+	LibConfig.Switch {
+		Kirigami.FormData.label: i18n("Show Search Field")
+		configKey: 'hideSearchField'
+		inverted: true
+	}
+
+
+
+	//-------------------------------------------------------
+	LibConfig.Heading {
 		text: i18n("Popup")
 	}
 
@@ -273,11 +305,6 @@ LibConfig.FormKCM {
 		text: i18n("Sidebar")
 	}
 
-	LibConfig.CheckBox {
-		text: i18n("Hide Sidebar (Tiles Only)")
-		configKey: 'hideSidebar'
-	}
-
 	LibConfig.SpinBox {
 		id: sidebarButtonSize
 		configKey: 'sidebarButtonSize'
@@ -423,25 +450,12 @@ LibConfig.FormKCM {
 			Item { Layout.fillHeight: true }
 		}
 	}
-	LibConfig.CheckBox {
-		text: i18n("Hide User controls")
-		configKey: 'hideUserControl'
-	}
-	LibConfig.CheckBox {
-		text: i18n("Hide Power controls")
-		configKey: 'hidePowerControl'
-	}
 
 
 
 	//-------------------------------------------------------
 	LibConfig.Heading {
 		text: i18n("Search Box")
-	}
-
-	LibConfig.CheckBox {
-		configKey: 'hideSearchField'
-		text: i18n("Hide Search Field")
 	}
 
 	LibConfig.SpinBox {

@@ -357,8 +357,22 @@ PlasmoidItem {
 			text: i18n("Edit Applications...")
 			icon.name: "kmenuedit"
 			onTriggered: processRunner.runMenuEditor()
+		},
+		PlasmaCore.Action {
+			id: showSidebarAction
+			text: i18n("Show Sidebar")
+			checkable: true
+			checked: !plasmoid.configuration.hideSidebar
+			onTriggered: plasmoid.configuration.hideSidebar = !plasmoid.configuration.hideSidebar
 		}
 	]
+
+	Binding {
+		target: showSidebarAction
+		property: "checked"
+		value: !plasmoid.configuration.hideSidebar
+		restoreMode: Binding.RestoreNone
+	}
 
 	Component.onCompleted: {
 		// Plasmoid.internalAction("configure").trigger() // Uncomment to open the config window on load.
